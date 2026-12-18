@@ -1,0 +1,12 @@
+NLP4J IPADIC
+
+The NLP4J Java utility code and example code are provided under the
+Apache License, Version 2.0.
+
+The project template does not include any IPADIC dictionary files.
+If mecab-ipadic-2.7.0-20070801 is subsequently placed in the resources
+and packaged, the dictionary files remain under their original license
+(NAIST / ICOT). Preserve the original COPYING file and copyright notices.
+The Apache License above does not relicense those dictionary files.
+
+Upstream project: https://taku910.github.io/mecab/
