@@ -1,16 +1,27 @@
 
+# NLP4J IPADIC
 
-## Project Renamed
+> [!IMPORTANT]
+> This project has been renamed and is no longer
+> actively maintained.
+>
+> Please use the new project:
+>
+> [nlp4j-dictionary-ja-ipadic](https://github.com/oyahiroki/nlp4j-dictionary-ja-ipadic)
+>
+> Existing releases remain available on Maven Central.
+> All future releases will be published under the
+> new artifactId.
 
-This project has been renamed to
-`[nlp4j-dictionary-ja-ipadic](https://github.com/oyahiroki/nlp4j-dictionary-ja-ipadic)`.
+## Maven Dependency (New Project)
 
-Existing releases remain available on Maven Central.
-
-All future releases will be published under the new
-artifactId.
-
-Please use `nlp4j-dictionary-ja-ipadic` for new projects.
+```
+<dependency>
+    <groupId>org.nlp4j</groupId>
+    <artifactId>nlp4j-dictionary-ja-ipadic</artifactId>
+    <version>0.1.0.2</version>
+</dependency>
+```
 
 
 
