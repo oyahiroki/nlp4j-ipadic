@@ -1,93 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>org.nlp4j</groupId>
-    <artifactId>nlp4j-ipadic</artifactId>
-    <version>0.1.0.0</version>
-    <packaging>jar</packaging>
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>nlp4j-ipadic</artifactId>
+	<!-- 2026-12-19 0.1.0.0 -->
+	<version>0.1.0.0</version>
+	<packaging>jar</packaging>
 
-    <name>NLP4J IPADIC</name>
-    <description>Java utilities and optional bundled IPADIC source dictionary resources.</description>
+	<name>NLP4J IPADIC</name>
+	<description>Java utilities and optional bundled IPADIC source dictionary
+		resources.</description>
 
-    <licenses>
-        <license>
-            <name>Apache License, Version 2.0 (Java code)</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
-            <distribution>repo</distribution>
-        </license>
-        <license>
-            <name>IPADIC original license (NAIST / ICOT; dictionary data only, if bundled)</name>
-            <url>https://sources.debian.org/src/mecab-ipadic/2.7.0-20070801%2Bmain-2.1/COPYING</url>
-            <distribution>repo</distribution>
-            <comments>See the original COPYING file included with the dictionary. This license applies to the upstream dictionary, not the Java code.</comments>
-        </license>
-    </licenses>
+	<parent>
+		<groupId>org.nlp4j</groupId>
+		<artifactId>nlp4j</artifactId>
+		<version>1.4.0.0</version>
+		<relativePath />
+	</parent>
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0 (Java code)</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+			<distribution>repo</distribution>
+		</license>
+		<license>
+			<name>IPADIC original license (NAIST / ICOT; dictionary data only,
+				if bundled)</name>
+			<url>
+				https://sources.debian.org/src/mecab-ipadic/2.7.0-20070801%2Bmain-2.1/COPYING</url>
+			<distribution>repo</distribution>
+			<comments>See the original COPYING file included with the
+				dictionary. This license applies to the upstream dictionary, not
+				the Java code.</comments>
+		</license>
+	</licenses>
 
-    <properties>
-        <maven.compiler.release>21</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <junit.version>5.11.4</junit.version>
-        <opennlp.version>3.0.0</opennlp.version>
-        <requireIpadic>false</requireIpadic>
-    </properties>
+	<properties>
+		<maven.compiler.release>21</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<junit.version>5.11.4</junit.version>
+		<opennlp.version>3.0.0</opennlp.version>
+		<requireIpadic>false</requireIpadic>
+	</properties>
 
-    <!-- The published utility has no compile/runtime dependencies.
+	<!-- The published utility has no compile/runtime dependencies.
          JUnit and OpenNLP are used by tests and examples only. -->
-    <dependencies>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.opennlp</groupId>
-            <artifactId>opennlp-runtime</artifactId>
-            <version>${opennlp.version}</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+	<dependencies>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.opennlp</groupId>
+			<artifactId>opennlp-runtime</artifactId>
+			<version>${opennlp.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
 
-    <build>
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>false</filtering>
-                <excludes>
-                    <exclude>**/.gitkeep</exclude>
-                </excludes>
-            </resource>
-        </resources>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.1</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
-                <configuration>
-                    <systemPropertyVariables>
-                        <requireIpadic>${requireIpadic}</requireIpadic>
-                    </systemPropertyVariables>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>false</filtering>
+				<excludes>
+					<exclude>**/.gitkeep</exclude>
+				</excludes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.14.1</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.2</version>
+				<configuration>
+					<systemPropertyVariables>
+						<requireIpadic>${requireIpadic}</requireIpadic>
+					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 
-    <!-- Use the release profile to fail tests if actual data is missing. -->
-    <profiles>
-        <profile>
-            <id>with-ipadic</id>
-            <properties>
-                <requireIpadic>true</requireIpadic>
-            </properties>
-        </profile>
-    </profiles>
+	<!-- Use the release profile to fail tests if actual data is missing. -->
+	<profiles>
+		<profile>
+			<id>with-ipadic</id>
+			<properties>
+				<requireIpadic>true</requireIpadic>
+			</properties>
+		</profile>
+	</profiles>
 </project>
