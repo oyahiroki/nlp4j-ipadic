@@ -1,3 +1,34 @@
+
+
+## Project Renamed
+
+This project has been renamed to
+`[nlp4j-dictionary-ja-ipadic](https://github.com/oyahiroki/nlp4j-dictionary-ja-ipadic)`.
+
+Existing releases remain available on Maven Central.
+
+All future releases will be published under the new
+artifactId.
+
+Please use `nlp4j-dictionary-ja-ipadic` for new projects.
+
+
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+
+
+
 # NLP4J IPADIC
 
 **IPADIC dictionary resources and Java utilities for Japanese natural language processing.**
